@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Home Map</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+    <style>
+        #map {
+            height: 500px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>My Home Map</h2>
+    <button id="homeBtn">Go to Home</button>
+
+    <div id="map"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+        const map = L.map('map').setView([59.437, 24.7536], 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        const homeCoords = [59.451820, 24.820091]; // my home
+
+        const homeMarker = L.marker(homeCoords)
+            .addTo(map)
+            .bindPopup("My Home 🏠");
+
+        const homePolygon = L.polygon([
+            [59.4382, 24.7452],
+            [59.4382, 24.7454],
+            [59.4380, 24.7454],
+            [59.4380, 24.7452]
+        ]).addTo(map);
+
+        document.getElementById("homeBtn").addEventListener("click", () => {
+            map.flyTo(homeCoords, 17);
+            homeMarker.openPopup();
+        });
+
+    </script>
+
+</body>
+</html>
